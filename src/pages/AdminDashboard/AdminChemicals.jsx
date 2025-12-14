@@ -9,7 +9,7 @@ const AdminLabels = () => {
   // Fetch processed label items
   const fetchItems = async () => {
     try {
-      const res = await fetch("http://localhost:5001/api/chemicals/processed");
+      const res = await fetch("https://backend-nance.vercel.app/api/chemicals/processed");
       const data = await res.json();
       setItems(data);
     } catch (error) {
@@ -26,7 +26,7 @@ const AdminLabels = () => {
     e.preventDefault();
     const form = new FormData(e.target);
 
-    await fetch("http://localhost:5001/api/chemicals/add", {
+    await fetch("https://backend-nance.vercel.app/api/chemicals/add", {
       method: "POST",
       body: JSON.stringify({
         name: form.get("name"),
@@ -48,7 +48,7 @@ const AdminLabels = () => {
 
     if (!quantity || isNaN(quantity) || quantity <= 0) return;
 
-    await fetch(`http://localhost:5001/api/chemicals/update/${id}`, {
+    await fetch(`https://backend-nance.vercel.app/api/chemicals/update/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ quantity: Number(quantity) }),
@@ -65,7 +65,7 @@ const AdminLabels = () => {
 
     if (!quantity || isNaN(quantity) || quantity <= 0) return;
 
-    await fetch(`http://localhost:5001/api/chemicals/reduce/${id}`, {
+    await fetch(`https://backend-nance.vercel.app/api/chemicals/reduce/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ quantity: Number(quantity) }),

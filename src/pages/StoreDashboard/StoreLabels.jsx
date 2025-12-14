@@ -5,7 +5,7 @@ const StoreLabels = () => {
   const [items, setItems] = useState([]);
 
   const fetchItems = async () => {
-    const res = await fetch("http://localhost:5001/api/labels/pending");
+    const res = await fetch("https://backend-nance.vercel.app/api/labels/pending");
     setItems(await res.json());
   };
 
@@ -14,7 +14,7 @@ const StoreLabels = () => {
   }, []);
 
   const processItem = async (id) => {
-    await fetch(`http://localhost:5001/api/labels/process/${id}`, {
+    await fetch(`https://backend-nance.vercel.app/api/labels/process/${id}`, {
       method: "PATCH"
     });
     fetchItems();
@@ -25,7 +25,7 @@ const StoreLabels = () => {
     const quantity = prompt("Enter amount to ADD:");
     if (!quantity || isNaN(quantity) || quantity <= 0) return;
 
-    await fetch(`http://localhost:5001/api/labels/update/${id}`, {
+    await fetch(`https://backend-nance.vercel.app/api/labels/update/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ quantity: Number(quantity) }),
@@ -39,7 +39,7 @@ const StoreLabels = () => {
     const quantity = prompt("Enter amount to REDUCE:");
     if (!quantity || isNaN(quantity) || quantity <= 0) return;
 
-    await fetch(`http://localhost:5001/api/labels/reduce/${id}`, {
+    await fetch(`https://backend-nance.vercel.app/api/labels/reduce/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ quantity: Number(quantity) }),
